@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online voting</title>
+    <!-- CSS link -->
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="voting-container">
+        <div class="verification-page" id="verificationPage">
+            <div class="header">
+                <h1>Voter Verification</h1>
+                <p>Please enter your details to proceed</p>
+            </div>
+            
+            <form id="verificationForm">
+                <div class="input-group">
+                    <label>CNIC Number</label>
+                    <input type="text" id="cnicInput" placeholder="xxxxx-xxxxxxx-x" maxlength="15">
+                    <span class="error-msg" id="cnicError">Invalid CNIC number</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" id="ageInput" placeholder="Enter your age">
+                    <span class="error-msg" id="ageError">Must be 18 years or older</span>
+                </div>
+
+                <button type="button" class="primary-btn" onclick="validateAndProceed()">Next</button>
+            </form>
+        </div>
+
+        <div class="voting-page hidden" id="votingPage">
+            <div class="header">
+                <h1>Cast Your Vote</h1>
+                <p>Select your preferred party</p>
+            </div>
+
+            <div class="parties-list">
+                <div class="party-item" data-party="PPP">
+                    <div class="party-symbol ppp-color">PPP</div>
+                    <div class="party-details">
+                        <h3>Pakistan Peoples Party</h3>
+                        <p>Pakistan Peoples Party</p>
+                    </div>
+                </div>
+
+                <div class="party-item" data-party="PTI">
+                    <div class="party-symbol pti-color">PTI</div>
+                    <div class="party-details">
+                        <h3>Pakistan Tehreek-e-Insaf</h3>
+                        <p>Pakistan Tehreek-e-Insaf</p>
+                    </div>
+                </div>
+
+                <div class="party-item" data-party="PML-N">
+                    <div class="party-symbol pmln-color">N</div>
+                    <div class="party-details">
+                        <h3>PML-N</h3>
+                        <p>Pakistan Muslim League Nawaz</p>
+                    </div>
+                </div>
+
+                <div class="party-item" data-party="JUI-F">
+                    <div class="party-symbol juif-color">JUI</div>
+                    <div class="party-details">
+                        <h3>JUI-F</h3>
+                        <p>Jamiat Ulema-e-Islam</p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="primary-btn" onclick="castVote()">Submit Vote</button>
+        </div>
+
+        <div class="success-page hidden" id="successPage">
+            <div class="success-check">✓</div>
+            <div class="header">
+                <h1>Vote Submitted!</h1>
+                <p>Thank you for participating in the democratic process</p>
+            </div>
+            <div class="voted-party">
+                <strong>Your Vote:</strong> <span id="votedParty"></span>
+            </div>
+            <button type="button" class="primary-btn" onclick="showResults()">View Results</button>
+        </div>
+
+        <div class="results-page hidden" id="resultsPage">
+            <div class="header">
+                <h1>Voting Results</h1>
+                <p>Current vote count for all parties</p>
+            </div>
+
+            <div class="results-list">
+                <div class="result-card ppp-border">
+                    <div class="result-info">
+                        <h3>PPP</h3>
+                        <p>Pakistan Peoples Party</p>
+                    </div>
+                    <div class="result-count ppp-text" id="pppCount">0</div>
+                </div>
+
+                <div class="result-card pti-border">
+                    <div class="result-info">
+                        <h3>PTI</h3>
+                        <p>Pakistan Tehreek-e-Insaf</p>
+                    </div>
+                    <div class="result-count pti-text" id="ptiCount">0</div>
+                </div>
+
+                <div class="result-card pmln-border">
+                    <div class="result-info">
+                        <h3>PML-N</h3>
+                        <p>Pakistan Muslim League Nawaz</p>
+                    </div>
+                    <div class="result-count pmln-text" id="pmlnCount">0</div>
+                </div>
+
+                <div class="result-card juif-border">
+                    <div class="result-info">
+                        <h3>JUI-F</h3>
+                        <p>Jamiat Ulema-e-Islam</p>
+                    </div>
+                    <div class="result-count juif-text" id="juifCount">0</div>
+                </div>
+
+                <div class="total-card">
+                    <div class="total-label">Total Votes Cast</div>
+                    <div class="total-number" id="totalCount">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script src="app.js"></script>
+</body>
+</html>
